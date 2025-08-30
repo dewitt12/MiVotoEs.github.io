@@ -1,0 +1,110 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Voto Es</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <!-- Barra de navegación -->
+  <nav class="bg-blue-800 text-white p-4">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Mi Voto Es</h1>
+      <ul class="flex space-x-4">
+        <li><a href="index.html" class="hover:underline">Inicio</a></li>
+        <li><a href="nosotros.html" class="hover:underline">Nosotros</a></li>
+        <li><a href="denuncia.html" class="hover:underline">Denuncia</a></li>
+        <li><a href="campana.html" class="hover:underline">Campaña</a></li>
+        <li><a href="noticias.html" class="hover:underline">Noticias</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="container mx-auto py-8">
+    <h2 class="text-3xl font-bold text-center mb-8">Mi Voto Es</h2>
+    <p class="text-gray-600 text-center mb-6">Los colombianos en su calendario electoral deben responder tres preguntas clave:</p>
+    <ul class="text-center text-gray-600 mb-8">
+      <li><strong>Mi voto es ¿Qué?</strong></li>
+      <li><strong>Mi voto es ¿Para Qué?</strong></li>
+      <li><strong>Mi voto es ¿Por Quién?</strong></li>
+    </ul>
+
+    <!-- Microespacios -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Microespacio 1 -->
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold mb-2">Nosotros</h3>
+        <p class="text-gray-600 mb-4">Conoce quiénes somos y nuestra misión.</p>
+        <a href="nosotros.html" class="text-blue-600 hover:underline">Saber más</a>
+      </div>
+      
+      <!-- Microespacio 2 -->
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold mb-2">Denuncia</h3>
+        <p class="text-gray-600 mb-4">Reporta delitos electorales y prácticas corruptas.</p>
+        <a href="denuncia.html" class="text-blue-600 hover:underline">Denunciar</a>
+      </div>
+      
+      <!-- Microespacio 3 -->
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold mb-2">Campaña Nacional</h3>
+        <p class="text-gray-600 mb-4">Únete a nuestra campaña por un voto consciente.</p>
+        <a href="campana.html" class="text-blue-600 hover:underline">Ver campaña</a>
+      </div>
+      
+      <!-- Microespacio 4 -->
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold mb-2">Noticias</h3>
+        <p class="text-gray-600 mb-4">Lee las últimas noticias sobre elecciones.</p>
+        <a href="noticias.html" class="text-blue-600 hover:underline">Ver noticias</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+    <p>&copy; 2025 Mi Voto Es. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaña Nacional - Mi Voto Es</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <nav class="bg-blue-800 text-white p-4">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Mi Voto Es</h1>
+      <ul class="flex space-x-4">
+        <li><a href="index.html" class="hover:underline">Inicio</a></li>
+        <li><a href="nosotros.html" class="hover:underline">Nosotros</a></li>
+        <li><a href="denuncia.html" class="hover:underline">Denuncia</a></li>
+        <li><a href="campana.html" class="hover:underline">Campaña</a></li>
+        <li><a href="noticias.html" class="hover:underline">Noticias</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container mx-auto py-8">
+    <h2 class="text-3xl font-bold text-center mb-8">Campaña Nacional</h2>
+    <ul class="text-gray-600 space-y-4">
+      <li><strong>Político, ¿sabe contar?</strong> Pues no cuente con mi voto… mi Voto es: SECRETO.</li>
+      <li><strong>En estas elecciones</strong> mi Voto es: INTELIGENTE.</li>
+      <li><strong>La venta de la democracia</strong> es a través del voto, por ello mi voto es: SIN PRECIO.</li>
+      <li><strong>Esto no lo cambia nadie.</strong> Al contrario, esto lo cambia su voto. Mi Voto es: A CONCIENCIA.</li>
+      <li><strong>¿Qué se necesita para obtener un cargo de elección popular?</strong> Mi voto es LIBRE.</li>
+      <li><strong>El candidato(a) no tiene la preparación para ese cargo.</strong> Mi Voto es: DE OPINIÓN.</li>
+      <li><strong>¿Quién compra elecciones?</strong> Mi Voto es SIN PRECIO.</li>
+      <li><strong>¿Las Maquinarias Políticas son buenas?</strong> Mi Voto es ANTICLANES.</li>
+      <li><strong>Ellos siempre ganan, ¿qué hacemos?</strong> Mi Voto es ANTICLANES.</li>
+    </ul>
+  </div>
+  <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+    <p>&copy; 2025 Mi Voto Es. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

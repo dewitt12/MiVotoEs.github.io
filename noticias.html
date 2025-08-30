@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noticias - Mi Voto Es</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <!-- Navbar -->
+  <nav class="bg-blue-800 text-white p-4 sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Mi Voto Es</h1>
+      <ul class="flex space-x-4">
+        <li><a href="index.html" class="hover:underline">Inicio</a></li>
+        <li><a href="nosotros.html" class="hover:underline">Nosotros</a></li>
+        <li><a href="denuncia.html" class="hover:underline">Denuncia</a></li>
+        <li><a href="campana.html" class="hover:underline">Campaña</a></li>
+        <li><a href="noticias.html" class="hover:underline">Noticias</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Contenido -->
+  <div class="container mx-auto py-8">
+    <h2 class="text-3xl font-bold text-center mb-6">Noticias</h2>
+    <p class="text-gray-700 text-center mb-6">Mantente informado con las últimas noticias sobre elecciones, democracia y la lucha contra la corrupción en Colombia.</p>
+
+    <!-- Grid de noticias -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Noticia 1 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+        <img src="assets/elecciones.jpg" alt="Elecciones 2025" class="rounded mb-4">
+        <h3 class="text-xl font-semibold mb-2">Próximas elecciones regionales 2025</h3>
+        <p class="text-gray-600 mb-4">Conoce las fechas clave y los candidatos que participarán. ¡Tu voto cuenta!</p>
+        <div class="flex justify-between items-center">
+          <a href="#" class="text-blue-600 hover:underline">Leer más</a>
+          <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Compartir</button>
+        </div>
+      </div>
+
+      <!-- Noticia 2 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+        <img src="assets/delito.jpg" alt="Delitos electorales" class="rounded mb-4">
+        <h3 class="text-xl font-semibold mb-2">Cómo identificar un delito electoral</h3>
+        <p class="text-gray-600 mb-4">Aprende a reconocer prácticas clientelistas y cómo denunciarlas para proteger la democracia.</p>
+        <div class="flex justify-between items-center">
+          <a href="#" class="text-blue-600 hover:underline">Leer más</a>
+          <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Compartir</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-gray-600 text-center mt-6">Pronto publicaremos más contenido. ¡Vuelve pronto!</p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+    <p>&copy; 2025 Mi Voto Es. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
